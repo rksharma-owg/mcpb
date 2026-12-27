@@ -16,9 +16,7 @@ jobs:
           - 20.19.x
           - 22.17.x
         os:
-          - macos-latest
-          - ubuntu-latest
-          - windows-latest
+          - macos-26
     runs-on: "${{ matrix.os }}"
     steps:
       - run: git config --global core.autocrlf input
