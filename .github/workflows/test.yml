@@ -2,7 +2,7 @@ name: MCPB 308 macOS 26 preflight
 
 on:
   push:
-    branches: [preflight/mcpb-308-macos26]
+    branches: [preflight/mcpb-308-macos22]
 
 permissions:
   contents: read
@@ -13,7 +13,6 @@ jobs:
     strategy:
       matrix:
         node-version:
-          - 20.19.x
           - 22.17.x
         os:
           - macos-26
