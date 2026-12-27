@@ -1,8 +1,8 @@
-name: MCPB 308 macOS 26 preflight
+name: MCPB 308 macOS 15 Node 22 preflight
 
 on:
   push:
-    branches: [preflight/mcpb-308-macos22]
+    branches: [preflight/mcpb-308-macos15-node22]
 
 permissions:
   contents: read
@@ -15,7 +15,7 @@ jobs:
         node-version:
           - 22.17.x
         os:
-          - macos-26
+          - macos-15
     runs-on: "${{ matrix.os }}"
     steps:
       - run: git config --global core.autocrlf input
@@ -25,7 +25,10 @@ jobs:
           ref: 5bd2d28563fa6b58487c91928017fd25e34d0f8c
       - name: Verify contribution revision
         shell: bash
-        run: test "$(git rev-parse HEAD)" = "5bd2d28563fa6b58487c91928017fd25e34d0f8c"
+        run: |
+          test "$(git rev-parse HEAD)" = "5bd2d28563fa6b58487c91928017fd25e34d0f8c"
+          test "$(uname -m)" = arm64
+          sw_vers
       - name: Setup Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
